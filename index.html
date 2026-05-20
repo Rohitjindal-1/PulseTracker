@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>PulseTracker | Dashboard</title>
+  
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- AUTH VIEW -->
+  <div id="auth-view">
+    <div class="auth-card">
+      <i class="fas fa-heartbeat" style="font-size: 3.5rem; color: var(--primary); margin-bottom: 1rem;"></i>
+      <h1>PulseTracker</h1>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">Your all-in-one wellness & productivity hub.</p>
+      <input type="text" id="username-input" placeholder="Enter your name" autocomplete="off">
+      <button id="login-btn" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+        Get Started <i class="fas fa-arrow-right"></i>
+      </button>
+      <p style="font-size: 0.8rem; margin-top: 1.5rem; color: var(--text-muted);">
+        <i class="fas fa-lock"></i> All data is stored locally on your device.
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN APP VIEW -->
+  <div id="app-view" class="hidden">
+    
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1><i class="fas fa-chart-line"></i> Pulse</h1>
+      </div>
+      
+      <ul class="nav-links">
+        <li class="nav-item active" data-target="dashboard">
+          <i class="fas fa-home"></i> Dashboard
+        </li>
+        <li class="nav-item" data-target="habits">
+          <i class="fas fa-check-circle"></i> Habits
+        </li>
+        <li class="nav-item" data-target="pomodoro">
+          <i class="fas fa-clock"></i> Pomodoro
+        </li>
+        <li class="nav-item" data-target="goals">
+          <i class="fas fa-bullseye"></i> Goals
+        </li>
+        <li class="nav-item" data-target="mood">
+          <i class="fas fa-smile"></i> Mood & Journal
+        </li>
+        <li class="nav-item" data-target="analytics">
+          <i class="fas fa-chart-pie"></i> Analytics
+        </li>
+        <li class="nav-item" data-target="settings">
+          <i class="fas fa-cog"></i> Settings
+        </li>
+      </ul>
+
+      <div class="user-profile">
+        <div class="user-avatar" id="navUserInitial">U</div>
+        <div>
+          <div style="font-weight: 600; font-size: 0.9rem;" id="settingsUsername">User</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted); cursor:pointer;" id="logout-btn">Sign Out</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      
+      <div class="top-bar">
+        <div class="greeting">
+          <h2>Hello, <span id="welcome-msg"></span> 👋</h2>
+          <p id="currentDate" style="color: var(--text-muted); margin-top: 0.5rem;"></p>
+        </div>
+        
+        <div class="streak-badge" title="Daily Login Streak">
+          <i class="fas fa-fire streak-icon"></i>
+          <span id="streakDisplay">0 Day Streak</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="dashboard" class="tab-content active">
+        <div class="grid-3">
+          <!-- Habit Quick View -->
+          <div class="card stat-card">
+            <div class="card-title justify-center"><i class="fas fa-check-circle" style="color: var(--primary);"></i> Daily Habits</div>
+            <div class="stat-value" id="dailyHabitsPercentText">0%</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Completion</p>
+            <div class="progress-bg">
+              <div class="progress-fill" id="dailyHabitsProgress" style="width: 0%;"></div>
+            </div>
+          </div>
+          
+          <!-- Water Quick View -->
+          <div class="card stat-card">
+            <div class="card-title justify-center"><i class="fas fa-tint" style="color: var(--water-blue);"></i> Hydration</div>
+            <div class="water-display" id="waterDisplay">0</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Glasses Today</p>
+            <div class="water-controls">
+              <button class="water-btn minus" id="waterMinusBtn"><i class="fas fa-minus"></i></button>
+              <button class="water-btn plus" id="waterPlusBtn"><i class="fas fa-plus"></i></button>
+            </div>
+          </div>
+
+          <!-- Motivational Quote -->
+          <div class="card">
+            <div class="card-title"><i class="fas fa-quote-left"></i> Inspiration</div>
+            <div class="quote-box" id="quoteBox">
+              "Small steps every day create big change."
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Quick Activities -->
+          <div class="card">
+            <div class="card-title"><i class="fas fa-running"></i> Quick Activities</div>
+            <div class="activities-grid">
+              <div class="activity-item" data-activity="meditate">
+                <span class="activity-emoji">🧘</span> <span>Meditate</span>
+                <span class="activity-count" id="meditateCount">0</span>
+              </div>
+              <div class="activity-item" data-activity="walk">
+                <span class="activity-emoji">🚶</span> <span>Walk</span>
+                <span class="activity-count" id="walkCount">0</span>
+              </div>
+              <div class="activity-item" data-activity="stretch">
+                <span class="activity-emoji">🤸</span> <span>Stretch</span>
+                <span class="activity-count" id="stretchCount">0</span>
+              </div>
+              <div class="activity-item" data-activity="read">
+                <span class="activity-emoji">📖</span> <span>Read</span>
+                <span class="activity-count" id="readCount">0</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Next Focus Session -->
+          <div class="card" style="display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+             <i class="fas fa-clock" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+             <h3>Ready to Focus?</h3>
+             <p style="color: var(--text-muted); margin: 1rem 0;">Jump into a 25-minute Pomodoro session.</p>
+             <button class="btn btn-primary" onclick="App.switchTab('pomodoro')">Start Timer</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: HABITS -->
+      <section id="habits" class="tab-content">
+        <div class="card">
+          <div class="card-title"><i class="fas fa-list-check"></i> Manage Habits</div>
+          <div class="input-group">
+            <input type="text" id="habitNameInput" placeholder="Enter a new habit (e.g., Read 10 pages, Workout)">
+            <button class="btn btn-primary" id="addHabitBtn"><i class="fas fa-plus"></i> Add</button>
+          </div>
+          <div id="habitsList">
+            <!-- Habit items rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: POMODORO -->
+      <section id="pomodoro" class="tab-content">
+        <div class="card pomodoro-container">
+          <div class="timer-circle">
+            <span id="pomodoroDisplay">25:00</span>
+          </div>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="pomodoroStartBtn"><i class="fas fa-play"></i> Start Focus</button>
+            <button class="btn btn-outline" id="pomodoroResetBtn"><i class="fas fa-undo"></i> Reset</button>
+          </div>
+          <div class="focus-message" id="pomodoroMessage">Ready to focus?</div>
+          
+          <div style="margin-top: 3rem; text-align: center;">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Today's Sessions</p>
+            <div class="session-tracker" id="sessionTracker">
+              <!-- Session dots rendered here -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: GOALS -->
+      <section id="goals" class="tab-content">
+        <div class="card">
+          <div class="card-title"><i class="fas fa-flag-checkered"></i> My Goals</div>
+          
+          <div style="margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <span style="font-weight: 500;">Overall Progress</span>
+              <span id="goalsPercentText" style="font-weight: bold; color: var(--primary);">0%</span>
+            </div>
+            <div class="progress-bg">
+              <div class="progress-fill" id="goalsProgressFill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <input type="text" id="goalNameInput" placeholder="What do you want to achieve?">
+            <button class="btn btn-primary" id="addGoalBtn"><i class="fas fa-plus"></i> Add Goal</button>
+          </div>
+          
+          <div class="goals-grid" id="goalsList">
+             <!-- Goal items rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MOOD & JOURNAL -->
+      <section id="mood" class="tab-content">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title"><i class="fas fa-smile-beam"></i> How are you feeling?</div>
+            <div class="mood-options">
+              <button class="mood-btn" data-mood="🤩 Awesome">🤩 Awesome</button>
+              <button class="mood-btn" data-mood="😊 Great">😊 Great</button>
+              <button class="mood-btn" data-mood="😐 Okay">😐 Okay</button>
+              <button class="mood-btn" data-mood="😔 Tired">😔 Tired</button>
+              <button class="mood-btn" data-mood="😠 Stressed">😠 Stressed</button>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-title"><i class="fas fa-book"></i> Daily Journal</div>
+            <textarea id="journalInput" class="journal-area" placeholder="Write down your thoughts, reflections, or notes for today..."></textarea>
+            <button class="btn btn-primary" id="saveJournalBtn" style="width: 100%;"><i class="fas fa-save"></i> Save Reflection</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: ANALYTICS -->
+      <section id="analytics" class="tab-content">
+        <div class="card">
+          <div class="card-title"><i class="fas fa-chart-bar"></i> Performance Overview</div>
+          <p style="color: var(--text-muted); margin-bottom: 2rem;">Visualizing your daily progress and wellness metrics.</p>
+          
+          <div class="chart-bar">
+            <div class="chart-label">Habits</div>
+            <div class="chart-track">
+              <div class="chart-fill" id="analyticsHabits" style="width: 0%;">0%</div>
+            </div>
+          </div>
+          
+          <div class="chart-bar">
+            <div class="chart-label">Hydration</div>
+            <div class="chart-track">
+              <div class="chart-fill" id="analyticsWater" style="width: 0%; background: linear-gradient(90deg, #60a5fa, #3b82f6);">0%</div>
+            </div>
+          </div>
+
+          <div class="chart-bar">
+            <div class="chart-label">Goals</div>
+            <div class="chart-track">
+              <div class="chart-fill" id="analyticsGoals" style="width: 0%; background: linear-gradient(90deg, #34d399, #10b981);">0%</div>
+            </div>
+          </div>
+
+          <div class="chart-bar">
+            <div class="chart-label">Focus Time</div>
+            <div class="chart-track">
+              <div class="chart-fill" id="analyticsFocus" style="width: 0%; background: linear-gradient(90deg, #f472b6, #db2777);">0 Sessions</div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <!-- TAB 7: SETTINGS -->
+      <section id="settings" class="tab-content">
+        <div class="card" style="max-width: 600px;">
+          <div class="card-title"><i class="fas fa-cog"></i> Preferences</div>
+          
+          <div class="setting-item">
+            <div>
+              <div style="font-weight: 600;">Dark Mode</div>
+              <div style="font-size: 0.9rem; color: var(--text-muted);">Toggle dark/light theme</div>
+            </div>
+            <div>
+              <label style="position: relative; display: inline-block; width: 50px; height: 26px;">
+                <input type="checkbox" id="themeToggle" style="opacity: 0; width: 0; height: 0;">
+                <span style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--border-color); border-radius: 34px; transition: .4s;"></span>
+                <span style="position: absolute; content: ''; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: var(--primary); border-radius: 50%; transition: .4s;" id="themeSlider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-item">
+             <div>
+              <div style="font-weight: 600; color: var(--danger);">Reset Data</div>
+              <div style="font-size: 0.9rem; color: var(--text-muted);">Permanently delete all your local data</div>
+            </div>
+            <button class="btn btn-danger" id="resetDataBtn">Reset All Data</button>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <style>
+    /* Custom Toggle Switch CSS specific for Settings Tab */
+    #themeToggle:checked + span {
+      background-color: var(--primary-light);
+    }
+    #themeToggle:checked ~ #themeSlider {
+      transform: translateX(24px);
+      background-color: white;
+    }
+  </style>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
